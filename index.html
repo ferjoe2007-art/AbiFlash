@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ABIFlash – Deine moderne Lern-Planungs-App fürs Abitur. Verwalte Fächer, Prüfungen und To-Dos.">
+    <title>ABIFlash – Abi Planer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============ AUTH SCREEN ============ -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-container">
+            <div class="auth-logo">
+                <i class="fas fa-bolt auth-logo-icon"></i>
+                <span class="auth-logo-text">ABI<span class="logo-highlight">Flash</span></span>
+            </div>
+            <p class="auth-subtitle">Deine Lernplattform für das Abitur</p>
+
+            <div class="auth-tabs">
+                <button id="auth-tab-login" class="auth-tab active">Anmelden</button>
+                <button id="auth-tab-register" class="auth-tab">Registrieren</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form-container">
+                <form id="login-form" class="auth-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="login-username">Benutzername oder E-Mail</label>
+                        <input type="text" id="login-username" placeholder="Benutzername oder E-Mail" required
+                            maxlength="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Passwort</label>
+                        <input type="password" id="login-password" placeholder="Dein Passwort" required>
+                    </div>
+                    <div class="auth-error"></div>
+                    <button type="submit" class="btn btn-primary auth-submit-btn">
+                        <i class="fas fa-right-to-bracket"></i> <span>Anmelden</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form-container" class="hidden">
+                <form id="register-form" class="auth-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="register-username">Benutzername *</label>
+                        <input type="text" id="register-username" placeholder="Benutzername wählen" required
+                            maxlength="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">E-Mail-Adresse *</label>
+                        <input type="email" id="register-email" placeholder="max@beispiel.de" required maxlength="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-display-name">Anzeigename</label>
+                        <input type="text" id="register-display-name" placeholder="Dein Name (optional)" maxlength="40">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Passwort *</label>
+                        <input type="password" id="register-password" placeholder="Mindestens 6 Zeichen" required
+                            minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password-confirm">Passwort bestätigen *</label>
+                        <input type="password" id="register-password-confirm" placeholder="Passwort wiederholen"
+                            required>
+                    </div>
+                    <div class="auth-error"></div>
+                    <button type="submit" class="btn btn-primary auth-submit-btn">
+                        <i class="fas fa-user-plus"></i> <span>Registrieren</span>
+                    </button>
+                </form>
+                <p class="auth-hint"><i class="fas fa-info-circle"></i> Nach der Registrierung erhältst du eine
+                    Bestätigungs-E-Mail.</p>
+            </div>
+
+            <!-- Verification Notice -->
+            <div id="verification-notice" class="hidden">
+                <div class="verification-notice-card">
+                    <i class="fas fa-envelope-circle-check verification-notice-icon"></i>
+                    <h3>Bestätigungs-E-Mail gesendet!</h3>
+                    <p id="verification-notice-text">Bitte prüfe dein Postfach und klicke auf den Bestätigungslink.</p>
+                    <button id="resend-verification-btn" class="btn btn-ghost btn-sm" style="margin-top:12px">
+                        <i class="fas fa-paper-plane"></i> <span>Erneut senden</span>
+                    </button>
+                    <button id="back-to-login-btn" class="btn btn-primary btn-sm" style="margin-top:8px">
+                        <i class="fas fa-arrow-left"></i> <span>Zum Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header id="app-header" class="hidden">
+        <div class="header-left">
+            <button id="back-btn" class="icon-btn hidden" aria-label="Zurück zum Dashboard">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo" style="cursor:pointer" onclick="navigateHome()">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span class="logo-text">ABI<span class="logo-highlight">Flash</span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="nav-friends-btn" class="icon-btn" aria-label="Freunde">
+                <i class="fas fa-user-group"></i>
+            </button>
+            <button id="nav-groups-btn" class="icon-btn" aria-label="Gruppen & Chat">
+                <i class="fas fa-comments"></i>
+            </button>
+            <button id="nav-flashcards-btn" class="icon-btn" aria-label="Flashcards">
+                <i class="fas fa-clone"></i>
+            </button>
+            <button id="nav-ranking-btn" class="icon-btn" aria-label="Rangliste">
+                <i class="fas fa-ranking-star"></i>
+            </button>
+            <button id="nav-analyse-btn" class="icon-btn" aria-label="Analyse Dashboard">
+                <i class="fas fa-chart-pie"></i>
+            </button>
+            <button id="nav-abi-btn" class="icon-btn" aria-label="Abi-Organiser" title="Abi-Organiser">
+                <i class="fas fa-graduation-cap"></i>
+            </button>
+            <button id="nav-achievements-btn" class="icon-btn" aria-label="Achievements">
+                <i class="fas fa-trophy"></i>
+            </button>
+            <div class="theme-toggle" id="theme-toggle" aria-label="Dark/Light Mode umschalten">
+                <i class="fas fa-sun toggle-icon sun-icon"></i>
+                <div class="toggle-track">
+                    <div class="toggle-thumb"></div>
+                </div>
+                <i class="fas fa-moon toggle-icon moon-icon"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ ADMIN PANEL ============ -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <i class="fas fa-shield-halved"></i>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="admin-nav">
+                <button class="admin-nav-btn active" data-tab="dashboard"><i class="fas fa-gauge-high"></i>
+                    Dashboard</button>
+                <button class="admin-nav-btn" data-tab="users"><i class="fas fa-users"></i> Benutzer</button>
+                <button class="admin-nav-btn" data-tab="visitors"><i class="fas fa-chart-line"></i> Besucher</button>
+                <button class="admin-nav-btn" data-tab="logs"><i class="fas fa-clipboard-list"></i> Logs</button>
+            </nav>
+        </div>
+        <div class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="admin-tab-dashboard" class="admin-tab-content">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-gauge-high" style="color:var(--accent);margin-right:10px"></i>Admin Dashboard
+                    </h1>
+                </div>
+                <!-- User Stats -->
+                <h3 class="admin-section-title"><i class="fas fa-users"></i> Benutzer</h3>
+                <div class="admin-stats-grid">
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-users"></i>
+                        <span class="analyse-stat-value" id="admin-stat-total">0</span>
+                        <span class="analyse-stat-label">Nutzer gesamt</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-user-check"></i>
+                        <span class="analyse-stat-value" id="admin-stat-active">0</span>
+                        <span class="analyse-stat-label">Aktiviert</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-clock"></i>
+                        <span class="analyse-stat-value" id="admin-stat-pending">0</span>
+                        <span class="analyse-stat-label">Nicht bestätigt</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-user-slash"></i>
+                        <span class="analyse-stat-value" id="admin-stat-banned">0</span>
+                        <span class="analyse-stat-label">Gesperrt</span>
+                    </div>
+                </div>
+
+                <!-- Visitor Stats -->
+                <h3 class="admin-section-title"><i class="fas fa-eye"></i> Besucher</h3>
+                <div class="admin-stats-grid">
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-eye"></i>
+                        <span class="analyse-stat-value" id="admin-stat-visitors-today">0</span>
+                        <span class="analyse-stat-label">Heute Aufrufe</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-fingerprint"></i>
+                        <span class="analyse-stat-value" id="admin-stat-visitors-unique">0</span>
+                        <span class="analyse-stat-label">Unique heute</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-globe"></i>
+                        <span class="analyse-stat-value" id="admin-stat-visitors-total">0</span>
+                        <span class="analyse-stat-label">Besucher gesamt</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-signal"></i>
+                        <span class="analyse-stat-value" id="admin-stat-sessions">0</span>
+                        <span class="analyse-stat-label">Aktive Sessions</span>
+                    </div>
+                </div>
+                <div id="admin-growth-indicator" class="admin-growth-indicator"></div>
+
+                <!-- Friends Stats -->
+                <h3 class="admin-section-title"><i class="fas fa-user-group"></i> Freundschaften</h3>
+                <div class="admin-stats-grid admin-stats-grid-sm">
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-handshake"></i>
+                        <span class="analyse-stat-value" id="admin-stat-friends">0</span>
+                        <span class="analyse-stat-label">Verbindungen</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span class="analyse-stat-value" id="admin-stat-friends-pending">0</span>
+                        <span class="analyse-stat-label">Offene Anfragen</span>
+                    </div>
+                </div>
+
+                <!-- Learning Stats -->
+                <h3 class="admin-section-title"><i class="fas fa-brain"></i> Lernstatistiken (aggregiert)</h3>
+                <div class="admin-stats-grid">
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-clock"></i>
+                        <span class="analyse-stat-value" id="admin-stat-learning-hours">0h</span>
+                        <span class="analyse-stat-label">Lernzeit gesamt</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-clone"></i>
+                        <span class="analyse-stat-value" id="admin-stat-flashcards">0</span>
+                        <span class="analyse-stat-label">Flashcards</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-check-double"></i>
+                        <span class="analyse-stat-value" id="admin-stat-tasks">0</span>
+                        <span class="analyse-stat-label">Aufgaben erledigt</span>
+                    </div>
+                    <div class="analyse-stat-card">
+                        <i class="fas fa-ranking-star"></i>
+                        <span class="analyse-stat-value" id="admin-stat-ranking-users">0</span>
+                        <span class="analyse-stat-label">Ranking Opt-In</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="admin-tab-users" class="admin-tab-content hidden">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-users" style="color:var(--accent);margin-right:10px"></i>Benutzer verwalten
+                    </h1>
+                </div>
+                <div class="admin-user-filters" style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-ghost btn-sm admin-filter-btn active" data-filter="all">Alle</button>
+                    <button class="btn btn-ghost btn-sm admin-filter-btn" data-filter="active">Aktiviert</button>
+                    <button class="btn btn-ghost btn-sm admin-filter-btn" data-filter="pending">Nicht bestätigt</button>
+                    <button class="btn btn-ghost btn-sm admin-filter-btn" data-filter="banned">Gesperrt</button>
+                </div>
+                <div id="admin-users-grid"></div>
+            </div>
+
+            <!-- Visitors Tab -->
+            <div id="admin-tab-visitors" class="admin-tab-content hidden">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-chart-line" style="color:var(--accent);margin-right:10px"></i>Besucherstatistik
+                    </h1>
+                </div>
+                <div id="admin-visitors-content"></div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="admin-tab-logs" class="admin-tab-content hidden">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-clipboard-list"
+                            style="color:var(--accent);margin-right:10px"></i>Aktivitäts-Logs</h1>
+                </div>
+                <div id="admin-logs-list" class="admin-logs-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main id="app-main" class="hidden">
+
+        <!-- ======== DASHBOARD VIEW ======== -->
+        <section id="dashboard-view" class="view active">
+            <div class="dashboard-header">
+                <h1>Meine Fächer</h1>
+                <button id="add-subject-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    <span>Fach hinzufügen</span>
+                </button>
+            </div>
+
+            <!-- ★ Stress Index -->
+            <div id="stress-index-card" class="stress-index-card hidden">
+                <div class="stress-icon-wrap" id="stress-icon-wrap">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <div class="stress-content">
+                    <span class="stress-label" id="stress-label">Stresslevel</span>
+                    <span class="stress-detail" id="stress-detail"></span>
+                </div>
+                <div class="stress-level-indicator" id="stress-indicator">
+                    <div class="stress-dot" id="stress-dot"></div>
+                </div>
+            </div>
+
+            <div id="subjects-grid" class="subjects-grid"></div>
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fas fa-graduation-cap empty-icon"></i>
+                <h2>Noch keine Fächer</h2>
+                <p>Füge dein erstes Fach hinzu und starte mit deiner Abi-Planung!</p>
+                <button class="btn btn-primary add-first-btn">
+                    <i class="fas fa-plus"></i> Fach hinzufügen
+                </button>
+            </div>
+
+            <!-- ★ Global Calendar -->
+            <div id="global-calendar-section" class="detail-section global-calendar-section hidden">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-days"></i> Prüfungskalender</h2>
+                </div>
+                <div class="calendar-widget">
+                    <div class="calendar-nav">
+                        <button id="gcal-prev" class="icon-btn" aria-label="Vorheriger Monat">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="gcal-month-year" class="cal-title">Februar 2026</span>
+                        <button id="gcal-next" class="icon-btn" aria-label="Nächster Monat">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="gcal-grid" class="calendar-grid">
+                        <div class="cal-day-header">Mo</div>
+                        <div class="cal-day-header">Di</div>
+                        <div class="cal-day-header">Mi</div>
+                        <div class="cal-day-header">Do</div>
+                        <div class="cal-day-header">Fr</div>
+                        <div class="cal-day-header">Sa</div>
+                        <div class="cal-day-header">So</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== ANALYSE VIEW ======== -->
+        <section id="analyse-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-chart-pie" style="color:var(--accent);margin-right:10px"></i>Analyse Dashboard</h1>
+            </div>
+            <div class="analyse-stats-row">
+                <div class="analyse-stat-card">
+                    <i class="fas fa-clock"></i>
+                    <span class="analyse-stat-value" id="analyse-total-time">0h</span>
+                    <span class="analyse-stat-label">Gesamtlernzeit</span>
+                </div>
+                <div class="analyse-stat-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <span class="analyse-stat-value" id="analyse-avg-day">0min</span>
+                    <span class="analyse-stat-label">Ø pro Tag</span>
+                </div>
+                <div class="analyse-stat-card">
+                    <i class="fas fa-trophy"></i>
+                    <span class="analyse-stat-value" id="analyse-top-subject">–</span>
+                    <span class="analyse-stat-label">Meistgelernt</span>
+                </div>
+                <div class="analyse-stat-card">
+                    <i class="fas fa-fire"></i>
+                    <span class="analyse-stat-value" id="analyse-streak">0 Tage</span>
+                    <span class="analyse-stat-label">Lern-Streak</span>
+                </div>
+            </div>
+            <div class="analyse-charts-grid">
+                <div class="detail-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Lernzeit pro Fach</h2>
+                    </div>
+                    <canvas id="analyse-subject-chart" height="220"></canvas>
+                </div>
+                <div class="detail-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> Lerntrend (7 Tage)</h2>
+                    </div>
+                    <canvas id="analyse-trend-chart" height="220"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== ACHIEVEMENTS VIEW ======== -->
+        <section id="achievements-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-trophy" style="color:var(--accent);margin-right:10px"></i>Achievements</h1>
+            </div>
+            <div id="achievements-grid" class="achievements-grid"></div>
+        </section>
+
+        <!-- ======== SUBJECT DETAIL VIEW ======== -->
+        <section id="detail-view" class="view">
+            <div class="detail-top">
+                <div class="detail-hero">
+                    <div class="detail-icon-wrap">
+                        <i id="detail-icon" class="fas fa-book"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h1 id="detail-name">Fachname</h1>
+                        <span id="detail-level" class="badge">1. PF</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button id="detail-edit-btn" class="icon-btn" aria-label="Fach bearbeiten">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button id="detail-delete-btn" class="icon-btn icon-btn-danger" aria-label="Fach löschen">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detail-stats-row">
+                    <div class="detail-countdown-section">
+                        <div class="detail-countdown-box">
+                            <span id="detail-countdown-number" class="countdown-big">42</span>
+                            <span class="countdown-label">Tage bis zur Prüfung</span>
+                            <span id="detail-exam-date" class="countdown-date"></span>
+                        </div>
+                    </div>
+                    <div class="circular-progress-section">
+                        <div class="circular-progress-wrap">
+                            <svg id="progress-ring-svg" class="progress-ring" viewBox="0 0 120 120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52" />
+                                <circle id="progress-ring-circle" class="progress-ring-fill" cx="60" cy="60" r="52"
+                                    stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+                            </svg>
+                            <div class="progress-ring-text">
+                                <span id="progress-ring-percent">0%</span>
+                            </div>
+                        </div>
+                        <span class="progress-ring-label">Aufgaben erledigt</span>
+                    </div>
+                </div>
+
+                <div class="detail-progress-section">
+                    <div class="progress-header">
+                        <span>Lernfortschritt</span>
+                        <span id="detail-progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-track">
+                        <div id="detail-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- ★ Goal Progress -->
+                <div id="goal-section" class="goal-section hidden">
+                    <div class="goal-row">
+                        <div class="goal-item">
+                            <span class="goal-label"><i class="fas fa-bullseye"></i> Zielnote</span>
+                            <span class="goal-value" id="goal-grade-display">–</span>
+                        </div>
+                        <div class="goal-item">
+                            <span class="goal-label"><i class="fas fa-hourglass-half"></i> Ziel-Stunden</span>
+                            <span class="goal-value" id="goal-hours-display">–</span>
+                        </div>
+                        <div class="goal-item">
+                            <span class="goal-label"><i class="fas fa-chart-simple"></i> Fortschritt</span>
+                            <div class="goal-progress-mini">
+                                <div class="goal-progress-fill" id="goal-progress-fill"></div>
+                            </div>
+                            <span class="goal-value-sm" id="goal-progress-text">0%</span>
+                        </div>
+                    </div>
+                    <button id="edit-goals-btn" class="btn btn-ghost btn-sm"><i class="fas fa-pen"></i> <span>Ziele
+                            bearbeiten</span></button>
+                </div>
+                <div id="no-goal-section" class="no-goal-section">
+                    <button id="set-goals-btn" class="btn btn-ghost btn-sm"><i class="fas fa-bullseye"></i> <span>Ziele
+                            setzen</span></button>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <!-- Recommendation -->
+                <div class="detail-section recommendation-section" id="recommendation-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-robot"></i> Lernempfehlung für heute</h2>
+                    </div>
+                    <div class="recommendation-card" id="recommendation-card">
+                        <div class="recommendation-icon-wrap"><i class="fas fa-brain"></i></div>
+                        <div class="recommendation-content">
+                            <span class="recommendation-text" id="recommendation-text">Empfehlung wird berechnet…</span>
+                            <span class="recommendation-detail" id="recommendation-detail"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Section -->
+                <div class="detail-section timer-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-stopwatch"></i> Lernzeit</h2>
+                    </div>
+                    <div class="timer-display-wrap">
+                        <span id="timer-display" class="timer-display">00:00:00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="timer-start-btn" class="btn btn-primary btn-sm">
+                            <i class="fas fa-play"></i> <span>Lernen starten</span>
+                        </button>
+                        <button id="timer-pause-btn" class="btn btn-ghost btn-sm hidden">
+                            <i class="fas fa-pause"></i> <span>Pause</span>
+                        </button>
+                        <button id="timer-stop-btn" class="btn btn-danger btn-sm hidden">
+                            <i class="fas fa-stop"></i> <span>Beenden</span>
+                        </button>
+                        <button id="focus-mode-btn" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-crosshairs"></i> <span>Fokus</span>
+                        </button>
+                    </div>
+                    <div class="timer-stats">
+                        <div class="timer-stat">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>Heute:</span>
+                            <strong id="timer-today">0min</strong>
+                        </div>
+                        <div class="timer-stat">
+                            <i class="fas fa-clock"></i>
+                            <span>Gesamt:</span>
+                            <strong id="timer-total">0h 0min</strong>
+                        </div>
+                        <div class="timer-stat">
+                            <i class="fas fa-fire"></i>
+                            <span>Streak:</span>
+                            <strong id="timer-streak">0 Tage</strong>
+                        </div>
+                    </div>
+                    <div class="chart-tabs">
+                        <button class="chart-tab active" data-range="week" id="chart-tab-week">7 Tage</button>
+                        <button class="chart-tab" data-range="month" id="chart-tab-month">30 Tage</button>
+                    </div>
+                    <div class="chart-section">
+                        <canvas id="weekly-chart" width="400" height="180"></canvas>
+                    </div>
+                </div>
+
+                <!-- To-Do Section -->
+                <div class="detail-section todo-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list-check"></i> Aufgaben</h2>
+                    </div>
+                    <div class="todo-input-wrap">
+                        <input type="text" id="todo-input" placeholder="Neue Aufgabe hinzufügen..." maxlength="120">
+                        <button id="add-todo-btn" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <ul id="todo-list" class="todo-list"></ul>
+                    <div id="todo-empty" class="todo-empty hidden">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>Noch keine Aufgaben. Füge eine hinzu!</p>
+                    </div>
+                </div>
+
+                <!-- Calendar Section -->
+                <div class="detail-section calendar-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-days"></i> Kalender</h2>
+                    </div>
+                    <div class="calendar-widget">
+                        <div class="calendar-nav">
+                            <button id="cal-prev" class="icon-btn" aria-label="Vorheriger Monat"><i
+                                    class="fas fa-chevron-left"></i></button>
+                            <span id="cal-month-year" class="cal-title">Februar 2026</span>
+                            <button id="cal-next" class="icon-btn" aria-label="Nächster Monat"><i
+                                    class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div id="detail-cal-grid" class="calendar-grid">
+                            <div class="cal-day-header">Mo</div>
+                            <div class="cal-day-header">Di</div>
+                            <div class="cal-day-header">Mi</div>
+                            <div class="cal-day-header">Do</div>
+                            <div class="cal-day-header">Fr</div>
+                            <div class="cal-day-header">Sa</div>
+                            <div class="cal-day-header">So</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★ Study Plan Section -->
+                <div class="detail-section studyplan-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-route"></i> Lernplan</h2>
+                        <button id="generate-plan-btn" class="btn btn-primary btn-sm">
+                            <i class="fas fa-wand-magic-sparkles"></i> <span>Generieren</span>
+                        </button>
+                    </div>
+                    <div id="studyplan-content" class="studyplan-content">
+                        <div class="todo-empty"><i class="fas fa-route"></i>
+                            <p>Noch kein Lernplan erstellt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★ Exam Simulation -->
+                <div class="detail-section simulation-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-stopwatch-20"></i> Prüfungssimulation</h2>
+                    </div>
+                    <div id="sim-setup" class="sim-setup">
+                        <div class="sim-time-options">
+                            <button class="sim-time-btn" data-mins="45">45 min</button>
+                            <button class="sim-time-btn" data-mins="90">90 min</button>
+                            <button class="sim-time-btn active" data-mins="180">180 min</button>
+                            <button class="sim-time-btn" data-mins="240">240 min</button>
+                        </div>
+                        <button id="sim-start-btn" class="btn btn-primary btn-sm"><i class="fas fa-play"></i>
+                            <span>Simulation starten</span></button>
+                    </div>
+                    <div id="sim-running" class="sim-running hidden">
+                        <span id="sim-timer-display" class="timer-display active">03:00:00</span>
+                        <div class="progress-bar-track" style="margin:12px 0">
+                            <div id="sim-progress-bar" class="progress-bar-fill" style="width:100%"></div>
+                        </div>
+                        <button id="sim-stop-btn" class="btn btn-danger btn-sm"><i class="fas fa-stop"></i>
+                            <span>Beenden</span></button>
+                    </div>
+                    <div id="sim-reflection" class="sim-reflection hidden">
+                        <h3>Reflexion</h3>
+                        <div class="sim-reflection-fields">
+                            <div class="form-group">
+                                <label>Was lief gut?</label>
+                                <textarea id="sim-good" class="notes-textarea" rows="3"
+                                    placeholder="z.B. Zeitmanagement war gut..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Was war schwierig?</label>
+                                <textarea id="sim-hard" class="notes-textarea" rows="3"
+                                    placeholder="z.B. Aufgabe 3 war unklar..."></textarea>
+                            </div>
+                        </div>
+                        <button id="sim-save-btn" class="btn btn-primary btn-sm"><i class="fas fa-check"></i>
+                            <span>Speichern</span></button>
+                    </div>
+                    <div id="sim-history" class="sim-history"></div>
+                </div>
+
+                <!-- ★ Flashcards & Active Recall (inside subject) -->
+                <div class="detail-section flashcard-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clone"></i> Flashcards & Active Recall</h2>
+                    </div>
+                    <!-- Stats for this subject -->
+                    <div class="fc-subject-stats" id="fc-subject-stats">
+                        <span><i class="fas fa-layer-group"></i> <strong id="fc-subj-total">0</strong> Karten</span>
+                        <span><i class="fas fa-bell"></i> <strong id="fc-subj-due">0</strong> fällig</span>
+                        <button class="btn btn-primary btn-sm" id="fc-subject-review-btn">
+                            <i class="fas fa-brain"></i> <span>Active Recall starten</span>
+                        </button>
+                    </div>
+                    <!-- Create flashcard for this subject -->
+                    <div class="fc-create-form fc-create-inline">
+                        <div class="form-group">
+                            <label for="fc-detail-question">Frage *</label>
+                            <textarea id="fc-detail-question" class="notes-textarea" rows="2"
+                                placeholder="Deine Frage..." maxlength="500"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="fc-detail-answer">Antwort *</label>
+                            <textarea id="fc-detail-answer" class="notes-textarea" rows="2" placeholder="Die Antwort..."
+                                maxlength="1000"></textarea>
+                        </div>
+                        <button id="fc-detail-create-btn" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i> <span>Flashcard erstellen</span>
+                        </button>
+                    </div>
+                    <!-- Review area -->
+                    <div id="fc-detail-review-area"></div>
+                    <!-- Cards list for this subject -->
+                    <div id="fc-detail-cards-list"></div>
+                </div>
+
+                <!-- ★ Rich Notes Section -->
+                <div class="detail-section notes-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-file-pen"></i> Notizen & Zusammenfassungen</h2>
+                        <button id="export-pdf-btn" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-file-pdf"></i> <span>Als PDF exportieren</span>
+                        </button>
+                    </div>
+                    <!-- ★ Rich Text Toolbar -->
+                    <div class="rte-toolbar" id="rte-toolbar">
+                        <button class="rte-btn" data-cmd="bold" title="Fett"><i class="fas fa-bold"></i></button>
+                        <button class="rte-btn" data-cmd="italic" title="Kursiv"><i class="fas fa-italic"></i></button>
+                        <button class="rte-btn" data-cmd="underline" title="Unterstrichen"><i
+                                class="fas fa-underline"></i></button>
+                        <span class="rte-sep"></span>
+                        <button class="rte-btn" data-cmd="h1" title="Überschrift 1">H1</button>
+                        <button class="rte-btn" data-cmd="h2" title="Überschrift 2">H2</button>
+                        <button class="rte-btn" data-cmd="h3" title="Überschrift 3">H3</button>
+                        <span class="rte-sep"></span>
+                        <button class="rte-btn" data-cmd="insertUnorderedList" title="Liste"><i
+                                class="fas fa-list-ul"></i></button>
+                        <button class="rte-btn" data-cmd="insertOrderedList" title="Nummerierte Liste"><i
+                                class="fas fa-list-ol"></i></button>
+                        <button class="rte-btn" data-cmd="code" title="Code-Block"><i class="fas fa-code"></i></button>
+                        <button class="rte-btn" data-cmd="quote" title="Zitat"><i
+                                class="fas fa-quote-left"></i></button>
+                        <button class="rte-btn" data-cmd="link" title="Link einfügen"><i
+                                class="fas fa-link"></i></button>
+                    </div>
+                    <div class="notes-tabs">
+                        <button class="notes-tab active" data-tab="edit" id="notes-tab-edit">
+                            <i class="fas fa-pen"></i> Bearbeiten
+                        </button>
+                        <button class="notes-tab" data-tab="preview" id="notes-tab-preview">
+                            <i class="fas fa-eye"></i> Vorschau
+                        </button>
+                    </div>
+                    <div class="notes-editor-wrap">
+                        <div id="notes-editor" class="notes-editor" contenteditable="true"
+                            data-placeholder="Schreibe hier deine Notizen…"></div>
+                        <div id="notes-preview" class="notes-preview hidden"></div>
+                    </div>
+                </div>
+
+                <!-- ★ Add Feature Button -->
+                <div class="add-feature-area" id="add-feature-area">
+                    <button id="add-feature-btn" class="add-feature-btn" aria-label="Feature hinzufügen">
+                        <i class="fas fa-plus"></i>
+                        <span>Feature hinzufügen</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== FRIENDS VIEW ======== -->
+        <section id="friends-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-user-group" style="color:var(--accent);margin-right:10px"></i>Freunde</h1>
+                <button onclick="loadFriendsData().then(() => renderFriendsView())" class="icon-btn btn-sm"
+                    title="Aktualisieren"><i class="fas fa-sync-alt"></i></button>
+            </div>
+            <!-- Friend Search/Invite -->
+            <div class="detail-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Freunde finden</h2>
+                </div>
+                <div class="form-group" style="position:relative">
+                    <label for="friend-search-input">Benutzername</label>
+                    <div class="todo-input-wrap">
+                        <input type="text" id="friend-search-input" placeholder="Nach Benutzernamen suchen..."
+                            maxlength="30" autocomplete="off">
+                        <button id="friend-send-btn" class="btn btn-primary btn-sm"><i
+                                class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <div id="friend-search-results" class="search-results-dropdown hidden"></div>
+                </div>
+                <p class="auth-hint" style="margin-top:8px"><i class="fas fa-info-circle"></i> Tippe einen Namen ein, um
+                    Vorschläge zu erhalten.</p>
+            </div>
+            <div id="friends-content"></div>
+        </section>
+
+        <!-- ======== FLASHCARDS VIEW ======== -->
+        <section id="flashcards-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-clone" style="color:var(--accent);margin-right:10px"></i>Flashcards & Active Recall
+                </h1>
+            </div>
+            <!-- Stats -->
+            <div class="analyse-stats-row" style="margin-bottom:20px">
+                <div class="analyse-stat-card">
+                    <i class="fas fa-layer-group"></i>
+                    <span class="analyse-stat-value" id="fc-stat-total">0</span>
+                    <span class="analyse-stat-label">Gesamt</span>
+                </div>
+                <div class="analyse-stat-card">
+                    <i class="fas fa-bell"></i>
+                    <span class="analyse-stat-value" id="fc-stat-due">0</span>
+                    <span class="analyse-stat-label">Fällig</span>
+                </div>
+                <div class="analyse-stat-card">
+                    <i class="fas fa-redo"></i>
+                    <span class="analyse-stat-value" id="fc-stat-reviews">0</span>
+                    <span class="analyse-stat-label">Reviews</span>
+                </div>
+            </div>
+            <!-- Create Flashcard -->
+            <div class="detail-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Neue Flashcard</h2>
+                </div>
+                <div class="fc-create-form">
+                    <div class="form-group">
+                        <label for="fc-subject">Fach</label>
+                        <input type="text" id="fc-subject" placeholder="z.B. Mathematik" maxlength="40">
+                    </div>
+                    <div class="form-group">
+                        <label for="fc-question">Frage *</label>
+                        <textarea id="fc-question" class="notes-textarea" rows="2" placeholder="Deine Frage..."
+                            maxlength="500"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="fc-answer">Antwort *</label>
+                        <textarea id="fc-answer" class="notes-textarea" rows="2" placeholder="Die Antwort..."
+                            maxlength="1000"></textarea>
+                    </div>
+                    <button id="fc-create-btn" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> <span>Flashcard erstellen</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Cards & Review -->
+            <div id="flashcards-content"></div>
+        </section>
+
+        <!-- ======== RANKING VIEW ======== -->
+        <section id="ranking-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-ranking-star" style="color:var(--accent);margin-right:10px"></i>Rangliste</h1>
+            </div>
+            <div id="ranking-content"></div>
+        </section>
+
+        <!-- ======== GROUPS VIEW ======== -->
+        <section id="groups-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-comments" style="color:var(--accent);margin-right:10px"></i>Gruppen & Chat</h1>
+                <button id="open-create-group-btn" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Gruppe
+                    erstellen</button>
+            </div>
+
+            <div class="groups-layout">
+                <div class="groups-sidebar">
+                    <div id="groups-list" class="groups-list">
+                        <!-- Group list will be loaded here -->
+                    </div>
+                </div>
+                <div class="group-main">
+                    <div id="group-chat-view" class="group-chat-view hidden">
+                        <div class="group-chat-header">
+                            <h2 id="current-group-name">Gruppe</h2>
+                            <div class="group-chat-actions">
+                                <button id="open-group-info-btn" class="icon-btn btn-sm"><i
+                                        class="fas fa-info-circle"></i></button>
+                                <button id="leave-group-btn" class="btn btn-ghost btn-sm" title="Gruppe verlassen"><i
+                                        class="fas fa-right-from-bracket"></i></button>
+                            </div>
+                        </div>
+                        <div id="group-messages" class="group-messages">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                        <div class="group-chat-input-wrap">
+                            <input type="text" id="group-message-input" placeholder="Nachricht schreiben..."
+                                maxlength="1000">
+                            <button id="send-group-message-btn" class="btn btn-primary"><i
+                                    class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                    <div id="group-empty-state" class="group-empty-state">
+                        <i class="fas fa-comments"></i>
+                        <p>Wähle eine Gruppe aus oder erstelle eine neue, um zu chatten.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ======== ABI-ORGANISER VIEW (v4) ======== -->
+        <section id="abi-view" class="view">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:10px"></i>Abi-Organiser
+                </h1>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <span class="badge"
+                        style="background:rgba(108,92,231,0.15);color:var(--accent);font-size:0.75rem;padding:4px 10px">Berlin
+                        VO-GO</span>
+                    <button id="abi-refresh-btn" class="icon-btn btn-sm" title="Aktualisieren"><i
+                            class="fas fa-sync-alt"></i></button>
+                </div>
+            </div>
+
+            <!-- Summary Bar -->
+            <div id="abi-summary-bar" class="abi-summary-bar"></div>
+
+            <!-- Main Content -->
+            <div id="abi-main-content" class="abi-main-content">
+                <!-- Fächer-Karten (Block I) -->
+                <div id="abi-subjects-section" class="detail-section abi-block-section"></div>
+                <!-- Block II -->
+                <div id="abi-block2-section" class="detail-section abi-block-section"></div>
+                <!-- Insights & Reverse-Calc -->
+                <div id="abi-insights-section" class="detail-section"></div>
+                <!-- Ziel -->
+                <div id="abi-target-section" class="detail-section abi-target-section"></div>
+                <!-- Prognose -->
+                <div id="abi-motivation-section" class="detail-section abi-motivation-section hidden"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ FOCUS MODE OVERLAY ============ -->
+    <div id="focus-overlay" class="focus-overlay hidden">
+        <div class="focus-content">
+            <div class="focus-subject-name" id="focus-subject-name">Fachname</div>
+            <div class="focus-timer-display" id="focus-timer-display">00:00:00</div>
+            <div class="focus-countdown-info" id="focus-countdown-info"></div>
+            <div class="focus-controls">
+                <button id="focus-pause-btn" class="btn btn-ghost"><i class="fas fa-pause"></i>
+                    <span>Pause</span></button>
+                <button id="focus-stop-btn" class="btn btn-danger"><i class="fas fa-stop"></i>
+                    <span>Beenden</span></button>
+            </div>
+            <button id="focus-exit-btn" class="focus-exit-btn"><i class="fas fa-compress"></i> Fokusmodus
+                verlassen</button>
+        </div>
+        <div class="focus-session-complete hidden" id="focus-complete">
+            <i class="fas fa-check-circle"></i>
+            <h2>Session abgeschlossen!</h2>
+            <p id="focus-complete-time"></p>
+            <button id="focus-complete-close" class="btn btn-primary"><i class="fas fa-check"></i> Zurück</button>
+        </div>
+    </div>
+
+    <!-- ============ GOAL MODAL ============ -->
+    <div id="goal-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2>Ziele setzen</h2>
+                <button id="goal-modal-close" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="goal-grade-input">Zielnote (Punkte: 0-15)</label>
+                    <input type="number" id="goal-grade-input" min="0" max="15" placeholder="z.B. 13">
+                </div>
+                <div class="form-group">
+                    <label for="goal-hours-input">Ziel-Lernstunden</label>
+                    <input type="number" id="goal-hours-input" min="1" max="500" placeholder="z.B. 40">
+                </div>
+                <div class="modal-footer">
+                    <button id="goal-modal-cancel" class="btn btn-ghost close-modal-btn">Abbrechen</button>
+                    <button id="goal-modal-save" class="btn btn-primary"><i class="fas fa-check"></i> Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ADD / EDIT SUBJECT MODAL ============ -->
+    <div id="subject-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2 id="modal-title">Fach hinzufügen</h2>
+                <button id="modal-close-btn" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <form id="subject-form" class="modal-body" autocomplete="off">
+                <div class="form-group">
+                    <label for="input-name">Fachname</label>
+                    <input type="text" id="input-name" placeholder="z.B. Informatik" required maxlength="40">
+                </div>
+                <div class="form-group">
+                    <label for="input-level">Prüfungsfach-Level</label>
+                    <select id="input-level" required>
+                        <option value="" disabled selected>Level wählen…</option>
+                        <option value="1. PF (LK)">1. PF (LK)</option>
+                        <option value="2. PF (LK)">2. PF (LK)</option>
+                        <option value="3. PF (GK)">3. PF (GK)</option>
+                        <option value="4. PF (mündlich)">4. PF (mündlich)</option>
+                        <option value="5. PF (BLL/Präsentation)">5. PF (BLL/Präsentation)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="input-date">Prüfungsdatum</label>
+                    <input type="date" id="input-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-time">Startzeit</label>
+                    <input type="time" id="input-time" required>
+                </div>
+                <div class="form-group">
+                    <label>Icon auswählen</label>
+                    <div id="icon-picker" class="icon-picker-grid"></div>
+                </div>
+                <input type="hidden" id="input-icon" value="fa-book">
+                <input type="hidden" id="input-edit-id" value="">
+                <div class="modal-footer">
+                    <button type="button" id="modal-cancel-btn" class="btn btn-ghost close-modal-btn">Abbrechen</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> <span
+                            id="modal-submit-text">Speichern</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ CONFIRM DELETE MODAL ============ -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2>Fach löschen?</h2>
+                <button id="confirm-close-btn" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-text">Möchtest du dieses Fach wirklich löschen? Alle Aufgaben gehen verloren.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel-btn" class="btn btn-ghost close-modal-btn">Abbrechen</button>
+                <button id="confirm-delete-btn" class="btn btn-danger"><i class="fas fa-trash"></i> Löschen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PRIVACY & SETTINGS MODAL ============ -->
+    <div id="privacy-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-halved" style="color:var(--accent);margin-right:8px"></i>Datenschutz &
+                    Einstellungen</h2>
+                <button class="icon-btn close-modal-btn" aria-label="Schließen"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom:16px;color:var(--text-secondary);font-size:0.88rem">
+                    Verwalte deine Einstellungen. Alle Daten werden DSGVO-konform gespeichert.
+                </p>
+                <div class="privacy-toggle-row">
+                    <label class="privacy-toggle-label" for="privacy-toggle-checkbox">
+                        <i class="fas fa-eye"></i> Profil sichtbar machen
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="privacy-toggle-checkbox">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                </div>
+                <div class="privacy-toggle-row">
+                    <label class="privacy-toggle-label" for="privacy-ranking-toggle">
+                        <i class="fas fa-ranking-star"></i> In Rangliste anzeigen (Opt-In)
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="privacy-ranking-toggle">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                </div>
+                <div class="privacy-toggle-row">
+                    <label class="privacy-toggle-label" for="ads-toggle-checkbox">
+                        <i class="fas fa-bullhorn"></i> Werbung anzeigen
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="ads-toggle-checkbox">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                </div>
+                <p style="margin-top:12px;color:var(--text-secondary);font-size:0.78rem">
+                    <i class="fas fa-info-circle"></i> Werbung ist dezent und kann jederzeit deaktiviert werden.
+                </p>
+                <div class="modal-footer" style="margin-top:20px">
+                    <button class="btn btn-ghost close-modal-btn">Abbrechen</button>
+                    <button id="privacy-save-btn" class="btn btn-primary"><i class="fas fa-check"></i>
+                        Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ COMPARE MODAL ============ -->
+    <div id="compare-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-column" style="color:var(--accent);margin-right:8px"></i>Lernfortschritt
+                    vergleichen</h2>
+                <button id="compare-modal-close" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="compare-content"></div>
+        </div>
+    </div>
+
+    <!-- ============ ACHIEVEMENT TOAST ============ -->
+    <div id="achievement-toast" class="achievement-toast hidden">
+        <i class="fas fa-trophy"></i>
+        <span id="achievement-toast-text">Achievement freigeschaltet!</span>
+    </div>
+
+    <!-- ============ CREATE GROUP MODAL ============ -->
+    <div id="group-create-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle" style="color:var(--accent);margin-right:8px"></i>Gruppe erstellen</h2>
+                <button class="icon-btn close-modal-btn" aria-label="Schließen"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="group-name-input">Gruppenname</label>
+                    <input type="text" id="group-name-input" placeholder="z.B. Mathe-Lerngruppe" maxlength="40">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost close-modal-btn">Abbrechen</button>
+                <button id="confirm-create-group-btn" class="btn btn-primary">Erstellen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ GROUP INFO MODAL ============ -->
+    <div id="group-info-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2 id="info-group-name">Gruppen-Info</h2>
+                <button class="icon-btn close-modal-btn" aria-label="Schließen"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <h3 class="admin-section-title"><i class="fas fa-user-plus"></i> Freunde einladen</h3>
+                <div id="group-invite-list" class="friends-list" style="margin-bottom:24px">
+                    <!-- Friends you can invite -->
+                </div>
+                <h3 class="admin-section-title"><i class="fas fa-users"></i> Mitglieder</h3>
+                <div id="group-members-list" class="friends-list">
+                    <!-- Current members -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FEATURE PICKER MODAL ============ -->
+    <div id="feature-picker-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2><i class="fas fa-puzzle-piece" style="color:var(--accent);margin-right:8px"></i>Features hinzufügen
+                </h2>
+                <button id="feature-picker-close" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="feature-picker-hint"><i class="fas fa-info-circle"></i> Wähle Features aus, die du für dieses
+                    Fach nutzen möchtest. Du kannst sie jederzeit wieder entfernen.</p>
+                <div id="feature-picker-grid" class="feature-picker-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ABI-ADD-SUBJECT MODAL ============ -->
+    <div id="abi-add-subject-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle" style="color:var(--accent);margin-right:8px"></i>Fach hinzufügen</h2>
+                <button id="abi-modal-close-btn" class="icon-btn close-modal-btn" aria-label="Schließen"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <form id="abi-add-subject-form" class="modal-body">
+                <div class="form-group">
+                    <label for="abi-new-subject-name">Fach auswählen</label>
+                    <select id="abi-new-subject-name" required>
+                        <option value="">– Fach auswählen –</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kurstyp</label>
+                    <div class="abi-course-type-picker">
+                        <label class="abi-type-option">
+                            <input type="radio" name="abi-course-type" value="GK" checked>
+                            <span class="abi-type-label">
+                                <span class="abi-course-badge abi-badge-GK">GK</span>
+                                Grundkurs
+                                <small>Einfach gewichtet</small>
+                            </span>
+                        </label>
+                        <label class="abi-type-option">
+                            <input type="radio" name="abi-course-type" value="LK">
+                            <span class="abi-type-label">
+                                <span class="abi-course-badge abi-badge-LK">LK</span>
+                                Leistungskurs
+                                <small>Doppelt gewichtet (max. 2)</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeAbiAddSubjectModal()">Abbrechen</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Hinzufügen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ GRADE-PAD POPUP (Zero-Typing Input) ============ -->
+    <div id="grade-pad-overlay" class="grade-pad-overlay hidden">
+        <div class="grade-pad-sheet">
+            <div class="grade-pad-header">
+                <span id="grade-pad-title" class="grade-pad-title">Note eingeben</span>
+                <button id="grade-pad-close" class="icon-btn close-modal-btn" aria-label="Schließen">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="grade-pad-sub" id="grade-pad-sub"></div>
+            <div class="grade-pad-grid" id="grade-pad-grid">
+                <!-- 0-15 Buttons werden dynamisch generiert -->
+            </div>
+            <button id="grade-pad-clear" class="btn btn-ghost btn-sm grade-pad-clear-btn">
+                <i class="fas fa-eraser"></i> Löschen
+            </button>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="social.js"></script>
+    <script src="groups.js"></script>
+    <script src="script.js"></script>
+    <script src="features.js"></script>
+    <script src="abi.js"></script>
+
+</body>
+
+</html>
